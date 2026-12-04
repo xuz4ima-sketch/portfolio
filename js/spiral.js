@@ -3,7 +3,8 @@
    По одной карточке на работу. Пока сцена прилипла к экрану, прокрутка ведёт
    спираль от работы к работе: на каждой есть «остановка» — карточка выходит
    вперёд, распрямляется, чуть растёт, остальные бледнеют, рядом появляется
-   описание с кнопкой. Если прокрутка замерла между работами, сцена сама
+   описание с кнопкой. Один жест прокрутки — ровно одна работа, с какой бы
+   силой ни крутили; если прокрутка замерла между работами, сцена сама
    доезжает до ближайшей.
 
    Почему так, а не CSS 3D: изгиб карточки в CSS — это десятки полосок-слоёв,
@@ -70,6 +71,9 @@
   const HOLD = 0.24;      // доля этой прокрутки (с каждой стороны), пока работа стоит раскрытой
   const ENTER = 1.6;      // сколько «работ» спираль проходит, пока сцена въезжает и уезжает
   const SNAP_IDLE = 420;  // мс без прокрутки — и сцена доезжает до ближайшей работы
+  const NAV_MS = 1100;    // переезд на соседнюю работу
+  const GESTURE_GAP = 220; // мс тишины колеса — дальше уже новый жест
+  const SWIPE = 30;       // px — короче свайп не листает
 
   function create(opts) {
     const root = opts.root;
@@ -354,6 +358,7 @@
     const measure = () => -root.getBoundingClientRect().top;
     function tick() {
       yT = measure();
+      guard(yT);
       const now = performance.now();
       const dt = Math.min(0.1, (now - (last || now)) / 1000);
       last = now;
@@ -373,6 +378,7 @@
       if (running || destroyed) return;
       running = true;
       last = 0;
+      yP = null;
       if (ticker) ticker.add(tick); else rafId = requestAnimationFrame(loop);
     }
     function stop() {
@@ -381,28 +387,133 @@
       if (ticker) ticker.remove(tick); else cancelAnimationFrame(rafId);
     }
 
-    /* ------------------------------------------- доводка до ближайшей работы
-       Прокрутка замерла между работами (не на «ступеньке») — плавно докручиваем страницу
-       к середине ступеньки ближайшей. Пока палец на экране — не трогаем. */
-    let idleT = 0, touching = false;
-    function scrollToCard(k) {
-      const target = window.scrollY + root.getBoundingClientRect().top + yOf(k);
-      if (Math.abs(target - window.scrollY) > 2 && opts.scrollTo) opts.scrollTo(Math.round(target));
+    /* ------------------------------------------------ шаг ровно на одну работу
+       Пока сцена прилипла к экрану, колесо, свайп и стрелки страницу не крутят:
+       один жест — плавный переезд на соседнюю работу, и там остановка, как бы сильно
+       ни крутили. Хвост того же жеста (инерция тачпада, долгий прокрут колеса) гасится —
+       следующая работа только после паузы, новым жестом. На первой работе вверх и на
+       последней вниз прокрутка отпускается — страница едет дальше как обычно.
+       Если разгон прокрутки занёс в сцену снаружи — ловим на первой (или последней) работе. */
+    let navigating = false, navT = 0, gestureNav = false, lastWheel = 0, lastInput = 0;
+    const paused = () => document.documentElement.classList.contains("lenis-stopped");   // открыто меню или видео
+    const inZone = (y) => y >= -1 && y <= span() + 1;
+
+    function navTo(k) {
+      k = Math.max(0, Math.min(N - 1, k));
+      const target = Math.round(window.scrollY + root.getBoundingClientRect().top + yOf(k));
+      if (Math.abs(target - window.scrollY) <= 2 || !opts.scrollTo) return;
+      const done = () => { navigating = false; clearTimeout(navT); };
+      navigating = true;
+      clearTimeout(navT);
+      navT = setTimeout(done, NAV_MS + 500);        // запасной выход, если переезд прервали
+      opts.scrollTo(target, NAV_MS / 1000, done);
     }
+    // куда шагнуть из текущего места: соседняя работа или null — сцена эту прокрутку не держит
+    function stepTarget(dir) {
+      const y = measure();
+      if (!inZone(y)) return null;
+      const x = -HOLD + (y / span()) * steps;
+      const t = dir > 0 ? Math.floor(x + HOLD) + 1 : Math.ceil(x - HOLD) - 1;
+      return t >= 0 && t <= N - 1 ? t : null;
+    }
+    const block = (e) => { if (e.cancelable) e.preventDefault(); e.stopImmediatePropagation(); };
+
+    // колесо и тачпад; слушаем раньше Lenis (захват на window), чтобы он не получил погашенный жест
+    function onWheel(e) {
+      const now = performance.now(), gap = now - lastWheel;
+      lastWheel = lastInput = now;
+      if (!running || destroyed || e.ctrlKey || paused() || !e.deltaY) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (navigating) { block(e); return; }
+      if (gap > GESTURE_GAP) gestureNav = false;    // пауза — значит, это уже новый жест
+      if (!inZone(measure())) return;
+      if (gestureNav) { block(e); return; }
+      const t = stepTarget(Math.sign(e.deltaY));
+      if (t === null) return;
+      block(e);
+      gestureNav = true;
+      navTo(t);
+    }
+
+    // свайп: направление решаем по первому движению пальца, переезд — когда палец отпустили
+    let idleT = 0, touching = false, tX = 0, tY = 0, tMode = 0, tTarget = null;   // tMode: 0 — не решено, 1 — держим, −1 — отпускаем
+    const onTouchStart = (e) => {
+      touching = true; clearTimeout(idleT);
+      lastInput = performance.now();
+      if (e.touches.length > 1) { tMode = -1; return; }
+      tX = e.touches[0].clientX; tY = e.touches[0].clientY; tMode = 0; tTarget = null;
+    };
+    const onTouchMove = (e) => {
+      lastInput = performance.now();
+      if (tMode < 0 || !running || destroyed || paused()) return;
+      if (tMode === 0) {
+        const p = e.touches[0], dy = tY - p.clientY, dx = tX - p.clientX;
+        if (Math.abs(dy) < 2 && Math.abs(dx) < 2) return;
+        if (e.touches.length > 1 || Math.abs(dx) > Math.abs(dy) || !inZone(measure())) { tMode = -1; return; }
+        if (navigating) tMode = 1;
+        else { tTarget = stepTarget(Math.sign(dy)); tMode = tTarget === null ? -1 : 1; }
+        if (tMode < 0) return;
+      }
+      if (e.cancelable) e.preventDefault();
+    };
+    const onTouchEnd = (e) => {
+      if (e.touches && e.touches.length) return;
+      touching = false;
+      lastInput = performance.now();
+      const p = e.changedTouches && e.changedTouches[0];
+      if (tMode === 1 && tTarget !== null && !navigating && p && Math.abs(tY - p.clientY) > SWIPE) navTo(tTarget);
+      tMode = 0; tTarget = null;
+      onScroll();
+    };
+
+    // стрелки, PageUp/PageDown, пробел
+    const KEYS = { ArrowDown: 1, PageDown: 1, " ": 1, ArrowUp: -1, PageUp: -1 };
+    function onKey(e) {
+      let dir = KEYS[e.key];
+      if (!dir || !running || destroyed || paused() || e.altKey || e.ctrlKey || e.metaKey) return;
+      const el = e.target;
+      if (el && el.closest && (el.closest("input, textarea, select, [contenteditable]") ||
+          (e.key === " " && el.closest("button, a, summary")))) return;
+      if (e.key === " " && e.shiftKey) dir = -1;
+      lastInput = performance.now();
+      if (!inZone(measure())) return;
+      if (navigating) { e.preventDefault(); return; }
+      const t = stepTarget(dir);
+      if (t === null) return;
+      e.preventDefault();
+      navTo(t);
+    }
+
+    // разгон прокрутки снаружи пересёк край сцены — останавливаем на крайней работе
+    let yP = null;
+    function guard(y) {
+      const prev = yP;
+      yP = y;
+      if (prev === null || navigating || touching || performance.now() - lastInput > 1000) return;
+      const sp = span();
+      if (prev < 0 && y >= 0 && y <= sp) { gestureNav = true; navTo(0); }
+      else if (prev > sp && y <= sp && y >= 0) { gestureNav = true; navTo(N - 1); }
+    }
+
+    /* ------------------------------------------- доводка до ближайшей работы
+       Прокрутка замерла между работами (не на «ступеньке»: протащили полосу прокрутки,
+       палец въехал в сцену) — плавно докручиваем к ближайшей. Пока палец на экране — не трогаем. */
     function snap() {
-      if (!running || destroyed || touching) return;
+      if (!running || destroyed || touching || navigating) return;
       const y = measure(), sp = span();
       if (y < 0 || y > sp) return;
       const x = -HOLD + (y / sp) * steps;
       const k = Math.max(0, Math.min(N - 1, Math.round(x)));
       if (Math.abs(x - k) <= HOLD * 0.9) return;  // и так стоит раскрытой
-      scrollToCard(k);
+      navTo(k);
     }
     const onScroll = () => { clearTimeout(idleT); idleT = setTimeout(snap, SNAP_IDLE); };
-    const onTouchStart = () => { touching = true; clearTimeout(idleT); };
-    const onTouchEnd = () => { touching = false; onScroll(); };
+    const capNP = { passive: false, capture: true };
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onWheel, capNP);
+    window.addEventListener("keydown", onKey);
     window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, capNP);
     window.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("touchcancel", onTouchEnd, { passive: true });
 
@@ -466,7 +577,7 @@
       const i = pick(e);
       if (i < 0) return;
       if (i === focus && openMax > 0.5) { if (opts.onPick) opts.onPick(i); }
-      else scrollToCard(i);
+      else navTo(i);
     };
     if (finePointer) canvas.addEventListener("pointermove", onMove, { passive: true });
     canvas.addEventListener("click", onClick);
@@ -491,10 +602,13 @@
       destroy() {
         destroyed = true;
         stop();
-        clearTimeout(idleT);
+        clearTimeout(idleT); clearTimeout(navT);
         ioNear.disconnect(); ioView.disconnect(); ro.disconnect();
         window.removeEventListener("resize", onResize);
         window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("wheel", onWheel, capNP);
+        window.removeEventListener("keydown", onKey);
+        window.removeEventListener("touchmove", onTouchMove, capNP);
         window.removeEventListener("touchstart", onTouchStart);
         window.removeEventListener("touchend", onTouchEnd);
         window.removeEventListener("touchcancel", onTouchEnd);

@@ -548,9 +548,9 @@
       root,
       items: C[lang].cases.items.map((c) => ({ img: c.img })),
       fill: spiralPanel,
-      scrollTo: (y) => {
-        if (lenis) lenis.scrollTo(y, { duration: 1.5, easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) });
-        else window.scrollTo({ top: y, behavior: "smooth" });
+      scrollTo: (y, duration, done) => {
+        if (lenis) lenis.scrollTo(y, { duration, onComplete: done, easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) });
+        else { window.scrollTo({ top: y, behavior: "smooth" }); setTimeout(done, duration * 1000); }
       },
       onPick: (i) => {
         const c = C[lang].cases.items[i];
