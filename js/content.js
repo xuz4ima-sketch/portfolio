@@ -56,7 +56,7 @@ window.CONTENT = {
       ctaWa: "Написать в WhatsApp",
       ctaTg: "Написать в Telegram",
       role: "Веб-разработчик",
-      points: ["Сайты под ключ", "Telegram-боты", "Telegram Mini Apps", "Веб-сервисы"],
+      points: ["Сайты под ключ", "Telegram-боты", "Telegram Mini Apps", "Веб-сервисы", "3D-визуализаторы"],
       ctaWorks: "Смотреть работы",
       ctaOrder: "Обсудить проект",
       facts: [
@@ -68,7 +68,7 @@ window.CONTENT = {
     },
     services: {
       title: "Что я делаю",
-      lead: "Четыре направления — от первой идеи до работающего продукта.",
+      lead: "Пять направлений — от первой идеи до работающего продукта.",
       items: [
         {
           title: "Сайты",
@@ -89,6 +89,11 @@ window.CONTENT = {
           title: "Боты обратной связи",
           text: "Обращения клиентов приходят вам в Telegram, а ваши ответы возвращаются клиенту от имени бота.",
           points: ["Уведомления в ваш чат", "Готов за 1 день"]
+        },
+        {
+          title: "3D-визуализатор интерьера",
+          text: "Покупатель рисует свою комнату, расставляет мебель, меняет цвет стен, пола и потолка, включает свет — и сразу видит смету. Для салонов потолков, кухонь, мебели, полов и штор.",
+          points: ["Комната покупателя в 3D", "Смета и фото в WhatsApp", "Работает на телефоне"]
         }
       ]
     },
@@ -110,7 +115,9 @@ window.CONTENT = {
           visit: "Открыть бота" },
         // video — ролик вместо скриншота; img — его обложка; без url кнопки нет
         { img: "assets/cases/arma-demo.jpg", video: "assets/cases/arma-demo.mp4", title: "ARMA — программа учёта для магазина",
-          text: "Учёт для магазина материалов для натяжных потолков: продажи и накладные с печатью, склад с поступлениями и остатками, покупатели и долги, зарплаты, отчёты с выгрузкой в Excel.", tags: ["Программа учёта", "Склад", "Отчёты"] }
+          text: "Учёт для магазина материалов для натяжных потолков: продажи и накладные с печатью, склад с поступлениями и остатками, покупатели и долги, зарплаты, отчёты с выгрузкой в Excel.", tags: ["Программа учёта", "Склад", "Отчёты"] },
+        { img: "assets/cases/arma-3d.jpg", video: "assets/cases/arma-3d.mp4", title: "ARMA — 3D-визуализатор натяжных потолков",
+          text: "Чертёж комнаты по углам, потолок с карнизами, светом и люстрами, расстановка мебели и ракурс «в комнате». Клиент видит, как будет, до начала монтажа, и отправляет картинку в WhatsApp.", tags: ["3D", "Чертёж", "Визуализация"] }
       ]
     },
     process: {
@@ -134,7 +141,8 @@ window.CONTENT = {
         { name: "Сайт",               price: "12 000 ₽", time: "3–7 дней", text: "Лендинг, визитка или магазин с каталогом и заказом в WhatsApp." },
         { name: "Бот обратной связи", price: "5 000 ₽",  time: "1 день",   text: "Обращения приходят вам в Telegram, ответы уходят клиенту от имени бота." },
         { name: "Mini App",           price: "10 000 ₽", time: "2–4 дня",  text: "Приложение внутри Telegram: каталог, запись или заказ — без установки." },
-        { name: "Веб-сервис",         price: "22 000 ₽", time: "4–8 дней", text: "Личные кабинеты, роли, админка, API и интеграции." }
+        { name: "Веб-сервис",         price: "22 000 ₽", time: "4–8 дней", text: "Личные кабинеты, роли, админка, API и интеграции." },
+        { name: "3D-визуализатор",    price: "35 000 ₽", time: "5–10 дней", text: "Комната покупателя в 3D с вашим каталогом, ценами и отправкой сметы в WhatsApp." }
       ]
     },
     reviews: {
@@ -166,9 +174,9 @@ window.CONTENT = {
       title: "Частые вопросы",
       items: [
         { q: "Сколько это стоит?",
-          a: "Сайт — от 12 000 ₽, бот обратной связи — от 5 000 ₽, Mini App — от 10 000 ₽, веб-сервис — от 22 000 ₽. Точную цену называю после обсуждения задачи." },
+          a: "Сайт — от 12 000 ₽, бот обратной связи — от 5 000 ₽, Mini App — от 10 000 ₽, веб-сервис — от 22 000 ₽, 3D-визуализатор — от 35 000 ₽. Точную цену называю после обсуждения задачи." },
         { q: "Сколько занимает работа?",
-          a: "Сайт — от 3 дней до недели, Telegram-бот — около одного дня, Mini App — 2–4 дня, веб-сервис — 4–8 дней. Точный срок называю после обсуждения задачи." },
+          a: "Сайт — от 3 дней до недели, Telegram-бот — около одного дня, Mini App — 2–4 дня, веб-сервис — 4–8 дней, 3D-визуализатор — 5–10 дней. Точный срок называю после обсуждения задачи." },
         { q: "Как проходят правки?",
           a: "Когда работа готова, я показываю её вам, и мы исправляем нужные моменты. После оплаты у вас есть 2 бесплатных круга изменений." },
         { q: "Что нужно от меня для старта?",
@@ -223,7 +231,7 @@ window.CONTENT = {
       ctaWa: "Message on WhatsApp",
       ctaTg: "Message on Telegram",
       role: "Web developer",
-      points: ["Websites end to end", "Telegram bots", "Telegram Mini Apps", "Web services"],
+      points: ["Websites end to end", "Telegram bots", "Telegram Mini Apps", "Web services", "3D visualizers"],
       ctaWorks: "View my work",
       ctaOrder: "Discuss a project",
       facts: [
@@ -235,7 +243,7 @@ window.CONTENT = {
     },
     services: {
       title: "What I do",
-      lead: "Four directions — from the first idea to a working product.",
+      lead: "Five directions — from the first idea to a working product.",
       items: [
         {
           title: "Websites",
@@ -256,6 +264,11 @@ window.CONTENT = {
           title: "Feedback bots",
           text: "Customer messages land in your Telegram and your replies go back to the customer as the bot.",
           points: ["Alerts in your chat", "Ready in 1 day"]
+        },
+        {
+          title: "3D interior visualizer",
+          text: "Your customer draws their own room, places furniture, changes wall, floor and ceiling colours, switches the lights on — and sees the estimate at once. For ceiling, kitchen, furniture, flooring and curtain shops.",
+          points: ["The customer’s room in 3D", "Estimate and photo to WhatsApp", "Works on a phone"]
         }
       ]
     },
@@ -276,7 +289,9 @@ window.CONTENT = {
           text: "A personal daily task tracker: reminders, completion analytics and monthly summaries.", tags: ["Telegram bot", "Reminders", "Analytics"],
           visit: "Open bot" },
         { img: "assets/cases/arma-demo.jpg", video: "assets/cases/arma-demo.mp4", title: "ARMA — shop accounting app",
-          text: "Accounting for a stretch-ceiling materials shop: sales and printable invoices, stock with receipts and balances, customers and debts, payroll, and reports exported to Excel.", tags: ["Accounting app", "Stock", "Reports"] }
+          text: "Accounting for a stretch-ceiling materials shop: sales and printable invoices, stock with receipts and balances, customers and debts, payroll, and reports exported to Excel.", tags: ["Accounting app", "Stock", "Reports"] },
+        { img: "assets/cases/arma-3d.jpg", video: "assets/cases/arma-3d.mp4", title: "ARMA — 3D stretch-ceiling visualizer",
+          text: "A floor plan drawn corner by corner, the ceiling with curtain tracks, lights and chandeliers, furniture placement and an “in the room” view. The customer sees the result before installation and sends the picture to WhatsApp.", tags: ["3D", "Floor plan", "Visualization"] }
       ]
     },
     process: {
@@ -300,7 +315,8 @@ window.CONTENT = {
         { name: "Website",      price: "12,000 ₽", time: "3–7 days", text: "A landing page, card site or shop with a catalog and WhatsApp ordering." },
         { name: "Feedback bot", price: "5,000 ₽",  time: "1 day",    text: "Messages arrive in your Telegram, replies go back to the client as the bot." },
         { name: "Mini App",     price: "10,000 ₽", time: "2–4 days", text: "An app inside Telegram: catalog, booking or ordering — nothing to install." },
-        { name: "Web service",  price: "22,000 ₽", time: "4–8 days", text: "Customer accounts, roles, admin panel, API and integrations." }
+        { name: "Web service",  price: "22,000 ₽", time: "4–8 days", text: "Customer accounts, roles, admin panel, API and integrations." },
+        { name: "3D visualizer", price: "35,000 ₽", time: "5–10 days", text: "The customer’s room in 3D with your catalog, prices and the estimate sent to WhatsApp." }
       ]
     },
     reviews: {

@@ -380,7 +380,7 @@ html.anim .is-in::before { animation: pill-open 1s cubic-bezier(.45, 0, .3, 1) b
 .service__title { font-weight: 700; font-variation-settings: var(--sharp); letter-spacing: -.03em; line-height: 1.1; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
 .service__body p { color: var(--muted); max-width: 54ch; }
 .service__body .pills { margin-top: 18px; }
-@media (min-width: 760px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 760px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } .service:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 
 /* --- работы: белый блок, снизу из-под сетки тлеет терракотовый свет --- */
 #cases { background: radial-gradient(70% 50% at 50% 100%, rgba(217, 101, 42, .1), rgba(217, 101, 42, 0)), var(--bg-2); }
