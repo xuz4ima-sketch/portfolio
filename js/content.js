@@ -141,8 +141,7 @@ window.CONTENT = {
         { name: "Сайт",               price: "12 000 ₽", time: "3–7 дней", text: "Лендинг, визитка или магазин с каталогом и заказом в WhatsApp." },
         { name: "Бот обратной связи", price: "5 000 ₽",  time: "1 день",   text: "Обращения приходят вам в Telegram, ответы уходят клиенту от имени бота." },
         { name: "Mini App",           price: "10 000 ₽", time: "2–4 дня",  text: "Приложение внутри Telegram: каталог, запись или заказ — без установки." },
-        { name: "Веб-сервис",         price: "22 000 ₽", time: "4–8 дней", text: "Личные кабинеты, роли, админка, API и интеграции." },
-        { name: "3D-визуализатор",    price: "35 000 ₽", time: "5–10 дней", text: "Комната покупателя в 3D с вашим каталогом, ценами и отправкой сметы в WhatsApp." }
+        { name: "Веб-сервис",         price: "22 000 ₽", time: "4–8 дней", text: "Личные кабинеты, роли, админка, API и интеграции." }
       ]
     },
     reviews: {
@@ -174,9 +173,9 @@ window.CONTENT = {
       title: "Частые вопросы",
       items: [
         { q: "Сколько это стоит?",
-          a: "Сайт — от 12 000 ₽, бот обратной связи — от 5 000 ₽, Mini App — от 10 000 ₽, веб-сервис — от 22 000 ₽, 3D-визуализатор — от 35 000 ₽. Точную цену называю после обсуждения задачи." },
+          a: "Сайт — от 12 000 ₽, бот обратной связи — от 5 000 ₽, Mini App — от 10 000 ₽, веб-сервис — от 22 000 ₽. Точную цену называю после обсуждения задачи." },
         { q: "Сколько занимает работа?",
-          a: "Сайт — от 3 дней до недели, Telegram-бот — около одного дня, Mini App — 2–4 дня, веб-сервис — 4–8 дней, 3D-визуализатор — 5–10 дней. Точный срок называю после обсуждения задачи." },
+          a: "Сайт — от 3 дней до недели, Telegram-бот — около одного дня, Mini App — 2–4 дня, веб-сервис — 4–8 дней. Точный срок называю после обсуждения задачи." },
         { q: "Как проходят правки?",
           a: "Когда работа готова, я показываю её вам, и мы исправляем нужные моменты. После оплаты у вас есть 2 бесплатных круга изменений." },
         { q: "Что нужно от меня для старта?",
@@ -315,8 +314,7 @@ window.CONTENT = {
         { name: "Website",      price: "12,000 ₽", time: "3–7 days", text: "A landing page, card site or shop with a catalog and WhatsApp ordering." },
         { name: "Feedback bot", price: "5,000 ₽",  time: "1 day",    text: "Messages arrive in your Telegram, replies go back to the client as the bot." },
         { name: "Mini App",     price: "10,000 ₽", time: "2–4 days", text: "An app inside Telegram: catalog, booking or ordering — nothing to install." },
-        { name: "Web service",  price: "22,000 ₽", time: "4–8 days", text: "Customer accounts, roles, admin panel, API and integrations." },
-        { name: "3D visualizer", price: "35,000 ₽", time: "5–10 days", text: "The customer’s room in 3D with your catalog, prices and the estimate sent to WhatsApp." }
+        { name: "Web service",  price: "22,000 ₽", time: "4–8 days", text: "Customer accounts, roles, admin panel, API and integrations." }
       ]
     },
     reviews: {
